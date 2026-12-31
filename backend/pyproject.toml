@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+src = ["."]
+# Von Alembic erzeugter und vorgegebener Code wird nicht geprüft.
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+# Zeilenlänge übernimmt "ruff format"; lange Zeichenketten sind erlaubt.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
