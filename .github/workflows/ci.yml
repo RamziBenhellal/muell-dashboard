@@ -34,3 +34,20 @@ jobs:
 
       - name: Tests
         run: python -m pytest -v
+  docker:
+    needs: backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Image bauen
+        run: docker build -t muell-api ./backend
+
+      - name: Container testen
+        run: |
+          docker run -d --name muell-api -p 8000:8000 muell-api
+          curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+
+      - name: Logs bei Fehler
+        if: failure()
+        run: docker logs muell-api
