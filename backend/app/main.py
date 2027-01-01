@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 
-app = FastAPI(
-    title="Muell Dashboard API", description="API for Muell Dashboard", version="1.0.0"
-)
+from app.routes import router
+
+app = FastAPI(title="Müll-Dashboard API")
+app.include_router(router)
 
 
 @app.get("/health")

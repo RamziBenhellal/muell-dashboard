@@ -118,9 +118,7 @@ def build_detailed_route(
         current_node = bin_node
 
     # Zum Abschluss zur nächstgelegenen Deponie fahren.
-    end_depot_idx = min(
-        range(num_depots), key=lambda d: dist_matrix[current_node][d]
-    )
+    end_depot_idx = min(range(num_depots), key=lambda d: dist_matrix[current_node][d])
     leg = dist_matrix[current_node][end_depot_idx]
     total_distance += leg
     end_depot = depots[end_depot_idx]
@@ -206,11 +204,9 @@ def optimize_routes(
 
                     # O(1)-Delta-Berechnung für den 2-Opt-Zug
                     delta = (
-                        dist_matrix[prev_node][node_j]
-                        + dist_matrix[node_i][next_node]
+                        dist_matrix[prev_node][node_j] + dist_matrix[node_i][next_node]
                     ) - (
-                        dist_matrix[prev_node][node_i]
-                        + dist_matrix[node_j][next_node]
+                        dist_matrix[prev_node][node_i] + dist_matrix[node_j][next_node]
                     )
                     attr = (node_i, node_j) if node_i < node_j else (node_j, node_i)
                     is_tabu = attr in tabu_set
