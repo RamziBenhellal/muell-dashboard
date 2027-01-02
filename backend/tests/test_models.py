@@ -28,23 +28,23 @@ def session():
 
 @pytest.fixture
 def depot(session):
-    depot = Depot(name="Deponie Nord", x=10.0, y=20.0)
+    depot = Depot(name="Test-Deponie Models", x=10.0, y=20.0)
     session.add(depot)
     session.flush()
     return depot
 
 
 def test_duplicate_bin_code_is_rejected(session):
-    session.add(Bin(code="BIN-001", district="Mitte", x=1.0, y=2.0, fill_kg=120.0))
+    session.add(Bin(code="TEST-BIN-001", district="Mitte", x=1.0, y=2.0, fill_kg=120.0))
     session.flush()
-    session.add(Bin(code="BIN-001", district="Nord", x=3.0, y=4.0, fill_kg=80.0))
+    session.add(Bin(code="TEST-BIN-001", district="Nord", x=3.0, y=4.0, fill_kg=80.0))
 
     with pytest.raises(IntegrityError):
         session.flush()
 
 
 def test_negative_fill_kg_is_rejected(session):
-    session.add(Bin(code="BIN-002", district="Süd", x=5.0, y=6.0, fill_kg=-10.0))
+    session.add(Bin(code="TEST-BIN-002", district="Süd", x=5.0, y=6.0, fill_kg=-10.0))
 
     with pytest.raises(IntegrityError):
         session.flush()
